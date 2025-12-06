@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ФК Барселона</title>
+  <style>
+    
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 10px #ffed02; }
+      50% { box-shadow: 0 0 25px #ffed02; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    
+
+    body {
+      font-family: Arial, sans-serif;     
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #a50044, #004d98);
+      color: #fff;
+      transition: background 0.5s, color 0.5s;
+
+      cursor: url('https://cdn-icons-png.flaticon.com/512/3050/3050165.png'), auto;
+
+      animation: fadeIn 1.2s ease;
+    }
+
+    body.light {
+      background: linear-gradient(180deg, #fff, #ddd);
+      color: #222;
+      cursor: url('https://cdn-icons-png.flaticon.com/512/3050/3050165.png'), auto;
+    }
+
+    header {
+      background: #004d98;
+      text-align: center;
+      padding: 20px;
+      border-bottom: 5px solid #a50044;
+      position: relative;
+
+      
+      animation: slideUp 0.8s ease;
+    }
+
+    header h1 {
+      margin: 20px auto;
+      padding: 10px;
+    }
+
+    #themeToggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #ffed02;
+      color: #004d98;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+    }
+
+    section {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+
+    
+      animation: slideUp 0.9s ease;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-top: 0;
+      color: #ffed02;
+    }
+
+    .photo {
+      filter: brightness(1);
+      text-align: center;
+      margin: 15px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .legend {
+      position: relative;
+      display: inline-block;
+    }
+
+    .legend img {
+      width: 200px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.6);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+
+      
+      animation: pop 0.8s ease;
+    }
+
+    .legend:hover img {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+    }
+
+    .legend-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.75);
+      color: #ffed02;
+      font-size: 14px;
+      padding: 10px;
+      border-radius: 0 0 10px 10px;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .legend:hover .legend-info {
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      background: #004d98;
+      color: #ffed02;
+      padding: 15px;
+      font-size: 14px;
+      border-top: 5px solid #a50044;
+    }
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: 0;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.6);
+    }
+
+    .register {
+      background: rgba(0,0,0,0.6);
+      border: 2px solid #ffed02;
+      border-radius: 12px;
+      padding: 25px;
+      max-width: 450px;
+      margin: 30px auto;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.7);
+
+      animation: slideUp 1s ease;
+    }
+
+    .register input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .register input[type="text"], .register input[type="email"], .register input[type="password"] {
+      background: rgba(255,255,255,0.9);
+      color: #004d98;
+    }
+
+    .register input[type="submit"] {
+      background: #ffed02;
+      color: #004d98;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .register input[type="submit"]:hover {
+      background: #ffe600;
+      transform: scale(1.05);
+    }
+
+    #matchTimer {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 10px;
+      background: rgba(0,0,0,0.5);
+      padding: 10px;
+      border-radius: 8px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+
+      /* glowing animation */
+      animation: glow 2s infinite ease-in-out;
+    }
+
+    a, button {
+      cursor: url('https://cdn-icons-png.flaticon.com/512/732/732212.png'), pointer;
+    }
+
+    
+    section button:hover {
+      animation: pulse 0.4s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Футбольный клуб «Барселона»</h1>
+    <button id="themeToggle">🌙</button>
+    <img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" alt="Эмблема ФК Барселона">
+    <div id="matchTimer">Загрузка таймера...</div>
+  </header>
+
+  <main>
+    <section>
+      <h2>История клуба</h2>
+      <p>ФК «Барселона» основан в 1899 году. Клуб известен своей философией игры и воспитанием звёзд футбола. Девиз клуба — «Més que un club» («Больше, чем клуб»).</p>
+    </section>
+
+    <section>
+      <h2>Стадион Камп Ноу</h2>
+      <p>Камп Ноу — домашний стадион ФК «Барселона», открытый в 1957 году. Он вмещает около 99 000 зрителей и является одним из самых больших стадионов Европы.</p>
+      <div class="photo">
+        <a href="page2.html">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/El_Camp_Nou_en_un_partido_de_la_Uefa_Champions_League.jpg/960px-El_Camp_Nou_en_un_partido_de_la_Uefa_Champions_League.jpg">
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Звёзды клуба</h2>
+      <div class="photo">
+
+        <div class="legend">
+          <a href="page3.html">
+            <img src="https://assets.goal.com/images/v3/blt9b16e5d6480c6efc/GHP_MESSI-BOOTS_16-9.jpg">
+          </a>
+          <div class="legend-info">Лионель Месси — лучший бомбардир в истории клуба.</div>
+        </div>
+
+        <div class="legend">
+          <a href="page4.html">
+            <img src="https://avatars.mds.yandex.net/i?id=4cc21cbc2c20bcd39eda43fa6ba6dc88_l-5246120-images-thumbs&n=13">
+          </a>
+          <div class="legend-info">Хави — мозг команды.</div>
+        </div>
+
+        <div class="legend">
+          <a href="page5.html">
+            <img src="https://www.thesun.co.uk/wp-content/uploads/2017/06/nintchdbpict000327391836.jpg?strip=all&w=960">
+          </a>
+          <div class="legend-info">Иньеста — элегантность и техника.</div>
+        </div>
+
+        <div class="legend">
+          <a href="page6.html">
+            <img src="https://avatars.mds.yandex.net/i?id=5561c2bdba81a1731d05e66dde46816c_l-5326139-images-thumbs&n=13">
+          </a>
+          <div class="legend-info">Роналдиньо — магия футбола.</div>
+        </div>
+
+        <div class="legend">
+          <a href="page7.html">
+            <img src="https://wallpapers.com/images/hd/cool-neymar-jr-number-11-jersey-qxpim3iwc81onubx.jpg">
+          </a>
+          <div class="legend-info">Неймар — часть трио MSN.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="register">
+      <h2>Регистрация болельщика</h2>
+      <p>Присоединяйся и получай новости первым!</p>
+      <form>
+        <input type="text" placeholder="Имя" required><br>
+        <input type="email" placeholder="Электронная почта" required><br>
+        <input type="password" placeholder="Пароль" required><br>
+        <input type="submit" value="Зарегистрироваться">
+      </form>
+    </section>
+
+    <section style="text-align:center;">
+      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+              style="background:#ffed02;color:#004d98;font-weight:bold;
+                     border:none;padding:10px 20px;border-radius:8px;
+                     cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,0.4);">
+        ↑ Наверх
+      </button>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 ФК «Барселона». Больше, чем клуб.
+  </footer>
+
+  <script>
+     alert("Қош келдіңіз!"); 
+     confirm("Қош келдіңіз!"); 
+    const timerDiv = document.getElementById("matchTimer");
+    const matchDate = new Date("2025-11-15T22:00:00");
+    setInterval(() => {
+      const now = new Date();
+      const diff = matchDate - now;
+      if (diff <= 0) {
+        timerDiv.textContent = "Матч уже начался! ⚽";
+      } else {
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        timerDiv.textContent = `До следующего матча: ${d} дн, ${h} ч, ${m} мин`;
+      }
+    }, 1000);
+
+    
+    const form = document.querySelector(".register form");
+    const savedName = localStorage.getItem("fanName");
+    if (savedName) {
+      alert(`С возвращением, ${savedName}! 💙❤️`);
+    }
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = e.target.querySelector("input[type='text']").value.trim();
+      const email = e.target.querySelector("input[type='email']").value.trim();
+      const pass = e.target.querySelector("input[type='password']").value.trim();
+      if (!name || !email || !pass) {
+        alert("Пожалуйста, заполните все поля!");
+      } else {
+        localStorage.setItem("fanName", name);
+        alert(`Спасибо за регистрацию, ${name}! 💙❤️`);
+        e.target.reset();
+      }
+    });
+
+   
+    const toggle = document.getElementById("themeToggle");
+    const isLight = localStorage.getItem("theme") === "light";
+    if (isLight) {
+      document.body.classList.add("light");
+      toggle.textContent = "☀️";
+    }
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      const lightMode = document.body.classList.contains("light");
+      toggle.textContent = lightMode ? "☀️" : "🌙";
+      localStorage.setItem("theme", lightMode ? "light" : "dark");
+    });
+  </script>
+
+</body>
+</html>
